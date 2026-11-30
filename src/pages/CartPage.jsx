@@ -1,16 +1,27 @@
+import { useState } from "react";
+import { useNavigate } from "react-router";
 import CartItem from "../components/CartItem.jsx";
 import CheckoutForm from "../components/CheckoutForm.jsx";
 import { useCart } from "../hooks/useCart.js";
-import { useNavigate } from "react-router";
+import { useAuth } from "../hooks/useAuth.js";
+import { placeOrders } from "../services/orders.js";
 
 // B4: cart list, order total and the checkout form.
 function CartPage() {
-  const { cart, total, changeQty, removeFromCart, placeOrder } = useCart();
+  const { cart, total, changeQty, removeFromCart, clearCart } = useCart();
+  const { user } = useAuth(); // get the current user from context
   const navigate = useNavigate();
+  const [error, setError] = useState("");
 
-  function handlePlaceOrder(details) {
-    placeOrder(details);
-    navigate("/orders");
+  async function handlePlaceOrder(details) {
+    setError(""); // clear any previous error
+    try {
+      await placeOrders(user, cart, details); // save to Firestore
+      clearCart(); // only after the save succeeded
+      navigate("/orders");
+    } catch (err) {
+      setError(`Failed to place order: ${err.message}`);
+    }
   }
 
   // Empty cart message
@@ -37,8 +48,18 @@ function CartPage() {
         </ul>
         <p className="cart-total">Total: RM {total.toFixed(2)}</p>
       </div>
+
+      {error && (
+        <p className="field-error" role="alert">
+          {error}
+        </p>
+      )}
+
       {/* Checkout form: calls onPlaceOrder(values) when valid */}
-      <CheckoutForm onPlaceOrder={handlePlaceOrder} />
+      <CheckoutForm
+        defaultName={user?.displayName ?? ""}
+        onPlaceOrder={handlePlaceOrder}
+      />
     </div>
   );
 }

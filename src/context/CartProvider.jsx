@@ -3,7 +3,6 @@ import { useLocalStorage } from "../hooks/useLocalStorage.js";
 
 export function CartProvider({ children }) {
   const [cart, setCart] = useLocalStorage("cart", []); // lines of {item, qty}
-  const [orders, setOrders] = useLocalStorage("orders", []);
 
   // header badge: total quantity
   const count = cart.reduce((sum, line) => sum + line.qty, 0);
@@ -41,29 +40,20 @@ export function CartProvider({ children }) {
     setCart((prevCart) => prevCart.filter((line) => line.item.id !== itemId));
   }
 
-  // B5: called by CheckoutForm once the form is valid
-  function placeOrder(details) {
-    const order = {
-      id: Date.now(),
-      ...details,
-      lines: cart,
-      total,
-    };
-    setOrders((prev) => [order, ...prev]); // save the order
-    setCart([]); // clear the cart
+  function clearCart() {
+    setCart([]);
   }
 
   return (
     <CartContext.Provider
       value={{
         cart,
-        orders,
         count,
         total,
         addToCart,
         changeQty,
         removeFromCart,
-        placeOrder,
+        clearCart,
       }}
     >
       {children}

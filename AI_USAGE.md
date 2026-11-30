@@ -39,7 +39,7 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 4. One thing the AI got wrong and how I fixed it:
    The AI initially focused on displaying the cart count before confirming whether the Add to Cart button was actually working. I checked the code in App.jsx, MenuList.jsx, MenuItemCard.jsx, and Header.jsx to trace how the function and props were connected. I also followed the suggestion to use console.log() to check whether clicking the button called the function.
 
-# Lab 3
+# Week 3
 
 1. Tool(s): Claude
 
@@ -63,7 +63,7 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - The AI initially suggested code that accessed selectedVendor.name without checking whether the page loaded.
 - I fixed it by adding a condition to display the menu only when selectedVendor exists.
 
-# Lab 4
+# Week 4
 
 1. Tool(s): Gemini
 
@@ -80,3 +80,44 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 4. One thing the AI got wrong and how I fixed it:
 
 - The AI initially mixed the old Week 3 view state (if (view === 'cart)) with the new routing structure, wich caused errors. I fixed this by removing the old view-switching code and using React Router on handle navigation instead.
+
+# Week 5
+
+1. Tool(s): ChatGPT
+
+2. What I asked for:
+
+- Help completing the TODOs
+- troubleshooting the white screen and Firebase errors.
+
+3. What I kept, changed or rejected, and why:
+
+- I kept the suggested code for the TODOs.
+- I followed the troubleshooting steps to identify why the white screen happened.
+- I checked the Firebase configuration and corrected it to solve the authentication error.
+
+4. One thing the AI got wrong and how I fixed it:
+
+- Initially, the AI thought the white screen was caused by routing or rendering issues, but it missed the actual error. I checked the browser Console and found "AuthProvider is not defined". After fixing it, I checked the Network response and found that the Firebase API key was invalid, which helped me identify the real cause of the authentication failure.
+
+# Week 6
+
+1. Tool(s): Claude
+
+2. What I asked for:
+
+- Help converting useVendors.js and VendorPage.jsx from fetch to onSnapshot.
+- Help finishing TODO 1 to TODO 4: subscribeToMenu, the useVendor cleanup, the studentUid query, and the placeOrders call in CartPage.
+- How to update CartProvider.jsx, CheckoutForm.jsx and OrdersPage.jsx` for orders stored in Firestore.
+- Explanations of error messages from my screenshots (wrong import paths, menu is not defined, found is not defined, useAuth is not defined, OrderActions is not defined).
+
+3. What I kept, changed or rejected, and why:
+
+- Kept: the services-layer structure from the lab, and the unsubscribe` cleanup in useEffect, because it stops listeners when the page closes.
+- Kept: my own search box (feature 0) in VendorPage.jsx, but changed it to filter the menu array coming from Firestore instead of vendor.menu.
+- Changed: CartProvider.jsx. I removed the orders localStorage line and placeOrder, and added clearCart, because orders now live in Firestore.
+- Changed: OrdersPage.jsx to use useMyOrders() with loading and error states.
+
+4. One thing the AI got wrong and how I fixed it:
+
+- The AI first told me to change CartPage.jsx and then, in a later reply, gave me a file that did not match what was in my project (I had useCart imported twice and used placeOrder instead of placeOrders). The AI only found this once I pasted my real file. I fixed it by replacing the whole file and checking each import.
