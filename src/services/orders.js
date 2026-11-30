@@ -11,6 +11,8 @@ import {
 } from "firebase/firestore";
 
 import { db } from "../firebase.js";
+export const STATUSES = ["Received", "Preparing", "Ready", "Collected"];
+
 // One order per vendor in the cart, all in a single batch.
 export async function placeOrders(user, cart, details) {
   const byVendor = new Map();
@@ -28,6 +30,7 @@ export async function placeOrders(user, cart, details) {
       pickupTime: details.pickupTime,
       vendorId,
       vendorName: lines[0].item.vendorName,
+      vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null, // week7
       items: lines.map(({ item, qty }) => ({
         itemId: item.id,
         name: item.name,
@@ -41,6 +44,7 @@ export async function placeOrders(user, cart, details) {
   }
   await batch.commit();
 }
+
 export function subscribeToMyOrders(uid, onData, onError) {
   // TODO 3: const q = query(collection(db, 'orders'), where(...)) only this student's orders
   // Hint: the field is 'studentUid' and it must equal uid.
@@ -63,6 +67,19 @@ export function subscribeToMyOrders(uid, onData, onError) {
   );
 }
 
+export function subscribeToVendorOrders(ownerUid, onData, onError) {
+  const q = query(
+    collection(db, "orders"),
+    where("vendorOwnerUid", "==", ownerUid),
+  );
+
+  return onSnapshot(
+    q,
+    (s) => onData(s.docs.map((d) => ({ id: d.id, ...d.data() }))),
+    onError,
+  );
+}
+
 // Update: change ONE field. The other fields of the order stay as they are.
 export function changePickupTime(orderId, pickupTime) {
   return updateDoc(doc(db, "orders", orderId), { pickupTime });
@@ -72,4 +89,8 @@ export function changePickupTime(orderId, pickupTime) {
 export function cancelOrder(orderId) {
   // TODO 5: return deleteDoc(...) for the document orders/{orderId}
   // Hint: the same doc(db, 'orders', orderId) as changePickupTime
+  return deleteDoc(doc(db, "orders", orderId));
 }
+
+export const updateOrderStatus = (orderId, status) =>
+  updateDoc(doc(db, "orders", orderId), { status });

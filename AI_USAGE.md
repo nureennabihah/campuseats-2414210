@@ -121,3 +121,19 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 4. One thing the AI got wrong and how I fixed it:
 
 - The AI first told me to change CartPage.jsx and then, in a later reply, gave me a file that did not match what was in my project (I had useCart imported twice and used placeOrder instead of placeOrders). The AI only found this once I pasted my real file. I fixed it by replacing the whole file and checking each import.
+
+# Week 7
+
+1. Tool(s): ChatGPT
+
+2. What I asked for:
+
+- Helped me add Lab 7 features to my CampusEats project, including login, user roles, dashboard, order and menu management, routing, and security rules.
+
+3. What I kept, changed or rejected, and why:
+
+- I kept most of the suggested code because they helped me complete the lab. I made some changes to fit my project and checked that everything worked correctly.
+
+4. One thing the AI got wrong and how I fixed it:
+
+- The AI suggested using the Rules Playground in Firebase, but I couldn't find it. So, I had to look for another way to test my Firestore security rules.

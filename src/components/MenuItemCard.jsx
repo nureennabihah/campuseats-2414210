@@ -1,8 +1,12 @@
 function MenuItemCard({ item, onAdd }) {
   return (
     <article className="card menu-card">
-      <div className="thumb" aria-hidden="true">
-        {item.name.charAt(0)}
+      <div className="thumb">
+        {item.photoUrl ? (
+          <img src={item.photoUrl} alt={item.name} />
+        ) : (
+          <span aria-hidden="true">{item.name.charAt(0)}</span>
+        )}
       </div>
       <h3>{item.name}</h3>
       <p className="muted">{item.description}</p>
