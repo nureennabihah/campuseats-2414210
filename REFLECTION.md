@@ -58,3 +58,82 @@ Answer each question in 1–3 sentences, in your own words.
 - It uses the following query:
   - where('keywords', 'array-contains', word)
 - This allows users to search for menu items by name using matching keywords.
+
+# Week 7
+
+1. Copy one rule from your firestore.rules (the order or the
+   menu rule) and explain it line by line: who is allowed, and which
+   condition stops everyone else.
+
+- I chose the menu rule:
+
+match /menu/{itemId} {
+allow read: if true;
+
+allow write: if isAdmin()
+|| (signedIn()
+&& vendorOwner(vendorId) == request.auth.uid);
+}
+
+- match /menu/{itemId} identifies each menu item under a vendor.
+
+- allow read: if true allows anyone to view the menu items.
+
+- allow write controls who can create, update or delete menu items.
+
+- isAdmin() allows an admin to manage menu items.
+
+- signedIn() checks whether the user is logged in.
+
+- vendorOwner(vendorId) == request.auth.uid checks whether the logged-in user owns that vendor.
+
+- If the user is not an admin or the vendor owner, the write request is denied.
+
+2. For users, vendors, menu and orders: who can read and who
+   can write each one, according to your rules?
+
+- users:
+  1.  Who can read
+  - The user themselves and admins
+  2.  Who can write each one
+  - Users can create their own student profile and update their profile without changing their role. Admins can create, update and delete user documents.
+
+- vendors:
+  1.  Who can read
+  - Everyone can read approved vendors, admins and the vendor owner
+  2.  Who can write each one
+  - Admins can create, update and delete. A signed-in user can create their own unapproved vendor profile. Vendor owners can update their own vendor details without changing ownership or approval status.
+
+- menu:
+  1.  Who can read
+  - everyone
+  2.  Who can write each one
+  - Admins and the owner of the vendor can create, update and delete menu items.
+
+- orders:
+  1.  Who can read
+  - The student who placed the order, the vendor owner and admins
+  2.  Who can write each one
+  - Students can create their own orders, update the pickup time of their own orders while the status is Received, and delete their own orders while the status is Received. Vendor owners can update only the order status.
+
+3. Why is hiding the vendor buttons in React not enough to stop a
+   student changing a menu price? What actually stops it?
+
+Hiding vendor buttons in React only hides them from the user. A student can still try to change the menu price through browser developer tools or directly from Firebase. Firestore Security Rules prevent this by checking who is allowed to make changes. In my project, only admins and the vendor owner can change menu items. If a student tries to change a menu price, Firestore will reject the request.
+
+# Week 8
+
+1. List your tests (at least 3). For each: what it checks, and what
+   bug it would catch.
+
+I created six automated tests using Vitest and React Testing Library. Four tests check the checkout validation function, including valid details, a name shorter than three characters, a missing mahallah, and a pickup time outside the allowed hours. These tests help catch incorrect validation logic before an order is submitted. Another test checks whether the form displays error messages when submitted empty. The final test checks whether the form successfully submits valid details and passes them to the order function. All six tests passed, and the code coverage report showed 100% coverage.
+
+2. Your deployment: the steps you ran, your live URL, and one
+   problem you hit (e.g. 404 on refresh) with its fix.
+
+I deployed my CampusEats application using Firebase Hosting. First, I ran npm run build to generate the production files in the dist folder. I configured Firebase Hosting to use dist as the public directory and added a rewrite rule in firebase.json to direct requests to index.html. Initially, refreshing a page such as /vendor/kafe-ali caused a 404 error because Firebase Hosting could not recognise the React Router route. I fixed this by adding the SPA rewrite rule and deployed again using firebase deploy only hosting. My live Hosting URL is: (https://campuseats-2414210.web.app)
+
+3. One decision from Weeks 5–8 you would make differently now,
+   and why.
+
+One decision I would make differently is planning the role-based access control earlier in the development process. I initially focused more on building the main pages and features before completing the student, vendor and admin permissions. This meant I had to make additional changes to the authentication flow, Firestore security rules and protected routes later. If I could do it again, I would plan the user roles and permissions before developing the related features. This would make the development process more organised and reduce the need for major changes later.

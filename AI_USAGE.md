@@ -137,3 +137,19 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 4. One thing the AI got wrong and how I fixed it:
 
 - The AI suggested using the Rules Playground in Firebase, but I couldn't find it. So, I had to look for another way to test my Firestore security rules.
+
+# Week 8
+
+1. Tool(s): ChatGPT
+
+2. What I asked for:
+
+I used ChatGPT to help me set up automated testing using Vitest and React Testing Library, write test cases for the checkout form, understand code coverage, and deploy my CampusEats application using Firebase Hosting.
+
+3. What I kept, changed or rejected, and why:
+
+I kept the suggested test cases for checkout validation and successful form submission because they helped check whether the form worked correctly. I also followed the suggested Firebase Hosting configuration using the dist folder and single-page application rewrite. I changed some test expectations to match the actual validation messages in my code.
+
+4. One thing the AI got wrong and how I fixed it:
+
+Initially, the AI guided me to deploy before Firebase Hosting was properly initialised. The deployment failed because firebase.json was missing. I fixed this by running firebase init hosting, selecting my existing Firebase project and configuring the correct dist folder. After that, the deployment completed successfully.

@@ -5,6 +5,7 @@ import { subscribeToMyVendor, setVendorOpen } from "../services/vendors.js";
 import VendorOrders from "../components/VendorOrders.jsx";
 import MenuManager from "../components/MenuManager.jsx";
 import { Loading } from "../components/Status.jsx";
+
 function DashboardPage() {
   const { user } = useAuth();
   const { data: vendor, loading } = useSubscription(subscribeToMyVendor, [
