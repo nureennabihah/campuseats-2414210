@@ -4,17 +4,16 @@ import { Loading, ErrorMessage } from "../components/Status.jsx";
 import OrderActions from "../components/OrderActions.jsx";
 
 function OrdersPage() {
-  const { orders, loading, error } = useMyOrders();
-
-  if (orders.length === 0) {
-    return <p>No orders yet.</p>;
-  }
+  const { orders, loading, error, fromCache } = useMyOrders();
 
   if (loading) return <Loading />;
-  if (error)
+
+  if (error) {
     return (
       <ErrorMessage message={error} onRetry={() => window.location.reload()} />
     );
+  }
+
   if (orders.length === 0) {
     return <p>No orders yet.</p>;
   }
@@ -23,6 +22,10 @@ function OrdersPage() {
     <section>
       <h2 className="section-title">My Orders</h2>
       <p className="muted">Status updates appear here.</p>
+
+      {fromCache && (
+        <p className="cache-note">Saved copy from your last connection.</p>
+      )}
 
       <ul className="order-list">
         {orders.map((order) => (
@@ -40,7 +43,13 @@ function OrdersPage() {
                 : "just now"}
             </p>
             <p className="price">RM {order.total.toFixed(2)}</p>
+
             <OrderStatus status={order.status} />
+
+            {order.pending && (
+              <p className="pending-note">Waiting to send when online.</p>
+            )}
+
             {order.status === "Received" && <OrderActions order={order} />}
           </li>
         ))}

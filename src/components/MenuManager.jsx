@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useSubscription } from "../hooks/useSubscription.js";
+import { useOnlineStatus } from "../hooks/useOnlineStatus.js";
 import {
   subscribeToMenu,
   addMenuItem,
@@ -17,9 +18,11 @@ const EMPTY = {
 
 function MenuManager({ vendorId }) {
   const { data: menu } = useSubscription(subscribeToMenu, [vendorId], []);
+  const online = useOnlineStatus();
 
   const [values, setValues] = useState(EMPTY);
   const [error, setError] = useState("");
+  const [note, setNote] = useState("");
 
   const handleChange = (e) =>
     setValues((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -33,14 +36,27 @@ function MenuManager({ vendorId }) {
       return setError("Name and a price above 0 are required.");
 
     setError("");
+    setNote("");
 
-    try {
-      await addMenuItem(vendorId, {
-        ...values,
-        name: values.name.trim(),
-        price,
+    const item = {
+      ...values,
+      name: values.name.trim(),
+      price,
+    };
+
+    if (!online) {
+      addMenuItem(vendorId, item).catch((err) => {
+        console.error("Menu item not sent:", err);
       });
 
+      setValues(EMPTY);
+      e.target.reset();
+      setNote("Item saved offline. It will sync when you reconnect.");
+      return;
+    }
+
+    try {
+      await addMenuItem(vendorId, item);
       setValues(EMPTY);
     } catch (err) {
       setError(err.message);
@@ -97,6 +113,8 @@ function MenuManager({ vendorId }) {
             {error}
           </p>
         )}
+
+        {note && <p className="cache-note">{note}</p>}
 
         <button type="submit" className="btn">
           Add item

@@ -199,3 +199,30 @@ I kept the suggested Workbox configuration and update prompt after reviewing and
 4. One thing the AI got wrong and how I fixed it:
 
 The AI initially suggested troubleshooting the SVG display through Cache Storage, but the Cache Storage panel appeared empty even though the service worker was activated and the SVG was included in the generated precache. I verified the production build and tested the offline page instead.
+
+# Week 11
+
+1. Tool(s): ChatGPT
+
+2. What I asked for:
+
+- Implement Firestore offline persistence.
+- Create an online status hook and offline banner.
+- Disable login and registration when offline.
+- Support offline order placement and pending order status.
+- Allow vendors to add menu items offline.
+- Write automated tests for the OfflineBanner component.
+- Update Search Menu by Name to display an offline search message.
+
+3. What I kept, changed or rejected, and why:
+
+- Kept Firestore offline persistence to store data and queue pending writes locally.
+- Kept the useOnlineStatus hook and OfflineBanner to notify users when offline.
+- Updated CartPage.jsx and OrdersPage.jsx to support offline orders and display pending status.
+- Implemented offline menu item addition with automatic syncing when online.
+- Added OfflineBanner tests and confirmed all 8 tests passed.
+- Updated VendorPage.jsx to show a message when searching the saved menu offline.
+
+4. One thing the AI got wrong and how I fixed it:
+
+The AI initially suggested changes to MenuManager.jsx without checking the existing addMenuItem() implementation. After I shared vendors.js, we kept the existing Firestore function unchanged and made the necessary updates in MenuManager.jsx.

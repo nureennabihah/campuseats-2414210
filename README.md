@@ -33,3 +33,11 @@ My live Hosting URL is: (https://campuseats-2414210.web.app)
 | /\_\_/auth/ (Google sign-in) | Denylist         | Network only | Authentication requires an internet connection.                    |
 | Menu photos (links)          | menu-images      | CacheFirst   | Loads previously viewed photos from cache and saves mobile data.   |
 | Firestore and Auth           | Not the worker   | (Week 11)    | These services will use their own offline support in Week 11.      |
+
+## Offline checklist
+
+- [ ] Visit home and one vendor online, go offline, reload: menus show
+- [ ] Place an order offline: the cart empties and "Waiting to send" shows
+- [ ] Reconnect: the label disappears and the order is in the Firestore console
+- [ ] Offline, Log in and Register are disabled with a message
+- [ ] Vendor adds a menu item offline: it syncs when back online

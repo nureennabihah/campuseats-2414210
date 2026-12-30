@@ -2,12 +2,14 @@ import { useParams, Link, useSearchParams } from "react-router";
 import { useVendor } from "../hooks/useVendor.js";
 import MenuList from "../components/MenuList.jsx";
 import { Loading, ErrorMessage } from "../components/Status.jsx";
+import { useOnlineStatus } from "../hooks/useOnlineStatus.js";
 
 function VendorPage() {
   const { id } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const { vendor, menu, loading, error } = useVendor(id);
   const query = searchParams.get("q") ?? "";
+  const online = useOnlineStatus();
 
   function handleSearch(e) {
     const text = e.target.value;
@@ -64,6 +66,11 @@ function VendorPage() {
         onChange={handleSearch}
         placeholder="Search menu by name..."
       />
+
+      {!online && (
+        <p className="cache-note">Searching saved menu while offline.</p>
+      )}
+
       <p className="muted">{visibleMenu.length} item(s) found</p>
 
       <p className="muted">
