@@ -23,3 +23,13 @@ vendor 5 id from 2416464.
 # firebase-done
 
 My live Hosting URL is: (https://campuseats-2414210.web.app)
+
+## Offline behaviour
+
+| Request                      | Handled by       | Strategy     | Why                                                                |
+| ---------------------------- | ---------------- | ------------ | ------------------------------------------------------------------ |
+| App shell (HTML, JS, CSS)    | Precache         | Precache     | Opens instantly, even offline.                                     |
+| Page URLs (/, /vendor/:id)   | navigateFallback | index.html   | Allows users to open app pages offline using the cached app shell. |
+| /\_\_/auth/ (Google sign-in) | Denylist         | Network only | Authentication requires an internet connection.                    |
+| Menu photos (links)          | menu-images      | CacheFirst   | Loads previously viewed photos from cache and saves mobile data.   |
+| Firestore and Auth           | Not the worker   | (Week 11)    | These services will use their own offline support in Week 11.      |

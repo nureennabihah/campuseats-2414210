@@ -183,3 +183,19 @@ Initially, the AI guided me to deploy before Firebase Hosting was properly initi
 4. One thing the AI got wrong and how I fixed it:
 
 The AI initially suggested React focus changes without identifying the Service Worker as the cause. The feature worked correctly on the development server, so I bypassed and unregistered the Service Worker in the browser before retesting the deployed application. This helped me identify the Service Worker as the source of the issue, rather than the search input code.
+
+# Week 10
+
+1. Tool(s): ChatGPT
+
+2. What I asked for:
+
+Help with implementing Workbox using vite-plugin-pwa, configuring offline support, adding an update prompt and creating a no-results illustration for the menu search.
+
+3. What I kept, changed or rejected, and why:
+
+I kept the suggested Workbox configuration and update prompt after reviewing and testing them. I also used the suggested SVG illustration and adapted the search results display to show it when no menu items match.
+
+4. One thing the AI got wrong and how I fixed it:
+
+The AI initially suggested troubleshooting the SVG display through Cache Storage, but the Cache Storage panel appeared empty even though the service worker was activated and the SVG was included in the generated precache. I verified the production build and tested the offline page instead.

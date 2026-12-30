@@ -1,9 +1,87 @@
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vitest/config";
+import { defineConfig } from "vite";
+import { VitePWA } from "vite-plugin-pwa";
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+
+    VitePWA({
+      registerType: "prompt",
+
+      manifest: {
+        name: "CampusEats: Mahallah Food Pre-order",
+        short_name: "CampusEats",
+        description: "Pre-order food from IIUM mahallah cafeterias.",
+        start_url: "/",
+        scope: "/",
+        display: "standalone",
+        theme_color: "#00685e",
+        background_color: "#f7f8fa",
+
+        icons: [
+          {
+            src: "/icons/pwa-192x192.png",
+            sizes: "192x192",
+            type: "image/png",
+          },
+          {
+            src: "/icons/pwa-512x512.png",
+            sizes: "512x512",
+            type: "image/png",
+          },
+          {
+            src: "/icons/maskable-512x512.png",
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "maskable",
+          },
+        ],
+
+        shortcuts: [
+          {
+            name: "My orders",
+            short_name: "Orders",
+            url: "/orders",
+          },
+          {
+            name: "Search Menu",
+            short_name: "Search",
+            url: "/vendor/my-restaurant?focus=search",
+          },
+        ],
+      },
+
+      workbox: {
+        globPatterns: ["**/*.{js,css,html,svg,png,webmanifest}"],
+
+        // Open page URLs offline using index.html
+        navigateFallback: "/index.html",
+
+        // Exclude Firebase authentication paths
+        navigateFallbackDenylist: [/^\/__\//],
+
+        // Cache menu photos from external websites
+        runtimeCaching: [
+          {
+            urlPattern: ({ request }) => request.destination === "image",
+            handler: "CacheFirst",
+            options: {
+              cacheName: "menu-images",
+              expiration: {
+                maxEntries: 60,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+            },
+          },
+        ],
+      },
+    }),
+  ],
+
   test: {
     environment: "jsdom",
     globals: true,
