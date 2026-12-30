@@ -65,10 +65,19 @@ function VendorPage() {
         placeholder="Search menu by name..."
       />
       <p className="muted">{visibleMenu.length} item(s) found</p>
+
       <p className="muted">
         {vendor.location} · {vendor.openHours}
       </p>
-      <MenuList items={visibleMenu} />
+
+      {visibleMenu.length > 0 ? (
+        <MenuList items={visibleMenu} />
+      ) : (
+        <div className="no-results">
+          <img src="/no-results.svg" alt="No menu items found" width="220" />
+          <p>No menu items found. Try another search.</p>
+        </div>
+      )}
     </section>
   );
 }
