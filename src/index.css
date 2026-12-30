@@ -41,6 +41,15 @@ body {
 .logo {
   margin: 0;
   font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.logo img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
 }
 .nav {
   display: flex;

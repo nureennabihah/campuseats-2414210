@@ -153,3 +153,33 @@ I kept the suggested test cases for checkout validation and successful form subm
 4. One thing the AI got wrong and how I fixed it:
 
 Initially, the AI guided me to deploy before Firebase Hosting was properly initialised. The deployment failed because firebase.json was missing. I fixed this by running firebase init hosting, selecting my existing Firebase project and configuring the correct dist folder. After that, the deployment completed successfully.
+
+# Week 9
+
+1. Tool(s): ChatGPT
+
+2. What I asked for:
+
+- Help setting up the Progressive Web App (PWA), including the web app manifest, application icons, and responsive layout.
+
+- Help creating and registering a custom Service Worker to cache the application shell and support offline access.
+
+- Help implementing the Install App button using the beforeinstallprompt event.
+
+- Help completing my individual feature (Search Menu by Name), including automatically focusing the search box through the PWA shortcut.
+
+- Help troubleshooting Service Worker errors, testing offline functionality, and deploying the updated application using Firebase Hosting.
+
+3. What I kept, changed or rejected, and why:
+
+- I kept the suggested manifest configuration, PWA icons, and Service Worker implementation because they followed the lab requirements.
+
+- I kept the custom install prompt implementation so users can install CampusEats through the application interface.
+
+- I kept the callback ref implementation in VendorPage.jsx to automatically focus the search box when opening the Search Menu shortcut.
+
+- I added the Search Menu shortcut to the web app manifest and deployed the updated application using Firebase Hosting.
+
+4. One thing the AI got wrong and how I fixed it:
+
+The AI initially suggested React focus changes without identifying the Service Worker as the cause. The feature worked correctly on the development server, so I bypassed and unregistered the Service Worker in the browser before retesting the deployed application. This helped me identify the Service Worker as the source of the issue, rather than the search input code.

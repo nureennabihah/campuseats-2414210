@@ -7,14 +7,12 @@ function VendorPage() {
   const { id } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const { vendor, menu, loading, error } = useVendor(id);
-
-  // special feature (0)
   const query = searchParams.get("q") ?? "";
 
   function handleSearch(e) {
     const text = e.target.value;
     if (text === "") {
-      setSearchParams({}, { replace: true }); // clean the URL when the box is empty
+      setSearchParams({}, { replace: true });
     } else {
       setSearchParams({ q: text }, { replace: true });
     }
@@ -43,6 +41,14 @@ function VendorPage() {
     item.name.toLowerCase().includes(query.toLowerCase()),
   );
 
+  console.log("Focus parameter:", searchParams.get("focus"));
+
+  function setSearchInput(element) {
+    if (element && searchParams.get("focus") === "search") {
+      element.focus();
+    }
+  }
+
   return (
     <section>
       <p>
@@ -51,8 +57,8 @@ function VendorPage() {
         </Link>
       </p>
       <h2 className="section-title">Menu: {vendor.name}</h2>
-
       <input
+        ref={setSearchInput}
         type="search"
         value={query}
         onChange={handleSearch}
